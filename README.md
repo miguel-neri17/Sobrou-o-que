@@ -1,7 +1,7 @@
 # Sobrou o Quê?
 
 [![Testes](https://github.com/miguel-neri17/Sobrou-o-que/actions/workflows/ci.yml/badge.svg)](https://github.com/miguel-neri17/Sobrou-o-que/actions/workflows/ci.yml)
-[![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-1F6F5C.svg)](LICENSE)
+[![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-102C26.svg)](LICENSE)
 
 **Demonstração:** https://miguel-neri17.github.io/Sobrou-o-que/ (na tela de entrada, use **Ver com dados de exemplo**)
 
@@ -23,7 +23,7 @@ Painel pessoal para estudantes: anote o que **entra e sai**, as **horas de estud
 
 ## O que o app faz
 
-- **Início:** o valor que sobrou no mês é o protagonista. Se os gastos passam da renda, vira "Faltou…" em vermelho. Abaixo, a **barra da renda** (um trecho por categoria e um laranja para o que sobrou) e observações, como "o orçamento de Lazer passou em R$ X".
+- **Início:** o valor que sobrou no mês é o protagonista. Se os gastos passam da renda, vira "Faltou…" em vermelho. Abaixo, a **barra da renda** (um trecho por categoria e um trecho de destaque para o que sobrou) e observações, como "o orçamento de Lazer passou em R$ X".
 - **Finanças:**
   - renda do mês e gastos por categoria (adicionar, **editar** e **remover**);
   - **importar extrato do banco em CSV**, com uma tela de revisão antes de salvar: detecta separador, acentos, valores (`R$ 1.234,56`, `-12,50`, `(45,00)`) e datas, avisa o que é duplicado ou inválido, e reimportar o mesmo extrato não duplica nada. **A categoria de cada gasto é sugerida pela descrição** (por palavras-chave como "UBER" ou "NETFLIX" e, antes disso, pelo que você já corrigiu em importações anteriores); você troca a categoria de qualquer linha antes de importar, e o que trocar fica lembrado neste navegador (dá para esquecer tudo na própria tela). O que não é reconhecido fica em "Outros";
