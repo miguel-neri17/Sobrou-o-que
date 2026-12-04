@@ -36,7 +36,7 @@ Um painel pessoal para estudantes. A pessoa anota o que **entra e sai**, as **ho
 ## Princípios
 
 1. **Uma pergunta por tela.** O Início responde "sobrou o quê?"; as outras telas ficam em segundo plano.
-2. **Cor significa uma coisa só.** Verde é estrutura e gasto, a cor de `--sobra` (verde profundo no claro, bege no escuro) é **só** o que sobrou, vermelho é passou ou faltou. Nunca só a cor: sempre texto, formato ou padrão junto.
+2. **Cor significa uma coisa só.** Verde é estrutura e gasto, vermelho é ação e o que sobrou, vinho (rosa no escuro) é passou ou faltou. Nunca só a cor: sempre texto, formato ou padrão junto.
 3. **Menos caixas, mais ritmo.** Espaço, títulos e linhas finas antes de mais um cartão.
 4. **Números sempre legíveis.** Algarismos tabulares, nunca cortados, alinhados à direita nas tabelas.
 5. **Movimento só onde informa.** Um momento de destaque (o valor que conta até o saldo); o resto é feedback curto de estado.

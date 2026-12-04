@@ -4,9 +4,10 @@ Este documento descreve o visual **como ele é hoje**, a partir do `style.css`, 
 
 ## 1. Identidade (o que não muda)
 
-- **Verde profundo** `--brand` (`#102C26` no claro): estrutura, botões principais, gastos. No escuro ele é o próprio fundo, e botões usam um verde mais claro da mesma família.
-- **Bege** `#F7E7CE`: o fundo do tema claro e, no escuro, o texto e a cor de `--sobra`. `--sobra` marca **só** "o que sobrou": verde profundo no claro, bege no escuro. No claro ele não tem cor exclusiva (é a mesma de `--brand`); o destaque vem do tamanho, da fonte e do trecho mais escuro da barra.
-- **Vermelho** `--danger` / `--danger-text`: gastos que passaram da renda, orçamento estourado, erros.
+- **Verde** `#10362B`: texto, estrutura, painel da tela de entrada e, no escuro, o fundo.
+- **Bege** `#EEE6D9`: o fundo do tema claro e o texto do escuro.
+- **Vermelho** `#E53828`: ações (botões, links, aba atual) e `--sobra`, o que sobrou. Com texto branco em cima usa-se `--action`, um fio mais escuro; como texto, `--action-text`. Mensagens de sucesso e comparações positivas continuam verdes.
+- **Vinho / rosa** `--danger` / `--danger-text` (não se confunde com o vermelho de ação): gastos que passaram da renda, orçamento estourado, erros.
 - **Chonburi** (`--display`, serifada): só no valor que sobrou, nos títulos de página e no nome do site. Nunca em rótulo, tabela ou dado.
 - **IBM Plex Sans** (`--font`): todo o resto.
 - Modo **claro e escuro**: por padrão seguem o sistema (`prefers-color-scheme`), e o menu lateral tem o seletor **Aparência** (Sistema, Claro, Escuro, em `js/tema.js`). A escolha vira o atributo `data-theme` no `<html>` e fica no navegador, na chave `sobrou-tema`; um trecho no `<head>` a aplica antes de qualquer tela, para não piscar o tema errado.
@@ -16,21 +17,24 @@ Este documento descreve o visual **como ele é hoje**, a partir do `style.css`, 
 
 | Papel | Token | Claro | Escuro |
 |---|---|---|---|
-| Marca, botão principal | `--brand` | `#102C26` | `#387E69` |
+| Marca, botão principal | `--brand` | `#10362B` | `#377E68` |
 | Texto sobre a marca | `--on-brand` | `#FFFFFF` | `#FFFFFF` |
-| Texto de apoio sobre a marca | `--on-brand-2` | `#F7E7CE` | `#FFFFFF` |
+| Texto de apoio sobre a marca | `--on-brand-2` | `#EEE6D9` | `#FFFFFF` |
 | Verde usado como texto | `--brand-text` | `#1F5A48` | `#7FCBB2` |
-| O que sobrou | `--sobra` | `#102C26` | `#F7E7CE` |
-| Fundo da página | `--bg` | `#F7E7CE` | `#102C26` |
-| Cartões e campos | `--surface` | `#FFF8EC` | `#122E27` |
-| Camada secundária | `--soft` | `#EEDDBF` | `#21463B` |
-| Divisórias decorativas | `--line` | `#E2CFAD` | `#2F574A` |
+| O que sobrou | `--sobra` | `#E53828` | `#E53828` |
+| Fundo de botão de ação | `--action` | `#DE3627` | `#DE3627` |
+| Texto sobre a ação | `--on-action` | `#FFFFFF` | `#FFFFFF` |
+| Vermelho usado como texto | `--action-text` | `#B42C1F` | `#FF9C8F` |
+| Fundo da página | `--bg` | `#EEE6D9` | `#10362B` |
+| Cartões e campos | `--surface` | `#FAF6EF` | `#0D2E25` |
+| Camada secundária | `--soft` | `#E3D9C8` | `#21493B` |
+| Divisórias decorativas | `--line` | `#D8CCB8` | `#2F5A4B` |
 | Borda de campos e botões | `--field-line` | `#7D766A` | `#7F9A8F` |
-| Texto | `--fg` | `#102C26` | `#F7E7CE` |
+| Texto | `--fg` | `#10362B` | `#EEE6D9` |
 | Texto secundário | `--muted` | `#55594F` | `#B9C9BF` |
-| Perigo | `--danger` | `#C23B3B` | `#C23B3B` |
-| Perigo como texto | `--danger-text` | `#A82E2E` | `#FF9A9A` |
-| Barra que bateu a meta | `--bar` | `#102C26` | `#8FD5BD` |
+| Perigo | `--danger` | `#7E1440` | `#FF9DB8` |
+| Perigo como texto | `--danger-text` | `#7E1440` | `#FF9DB8` |
+| Barra que bateu a meta | `--bar` | `#10362B` | `#8FD5BD` |
 | Barra abaixo da meta | `--bar-low` | `#677F75` | `#719A8C` |
 | Fundo branco da logo | `--tile` | `#FFFFFF` | `#FFFFFF` |
 | Película atrás de menu e diálogo | `--scrim` | `rgba(10,20,17,.5)` | igual |
@@ -45,7 +49,7 @@ Este documento descreve o visual **como ele é hoje**, a partir do `style.css`, 
 | Faixa de luminosidade e croma mínimo | **falha** (os verdes "leem como cinza") | A paleta é **calma de propósito**: uma família de verdes em volta da sobra. É a identidade do app, e foi decidido preservá-la |
 | Separação entre tons vizinhos, todos os pares | **falha** (visão comum, pior par: 7,9 no claro e 6,3 no escuro, para um piso de 15; com daltonismo, 2,7 e 3,4, envolvendo "Outros", que tem textura) | A barra ordena por valor, então qualquer par pode ficar vizinho. Compensado por: legenda na **mesma ordem** da barra, valor em texto, linha de 2 px entre os trechos e a textura em "Outros" |
 
-Para repetir: `node validate_palette.js "#1F6F5C,#58A08C,#2D4F5E,#94BDB0,#3F8C9F,#9C8F7E,#102C26" --mode light --surface "#FFF8EC" --pairs all` (e `--mode dark` com as cores do escuro). Chegar ao piso de 15 em todos os pares exigiria uma paleta de matizes bem diferentes, o que trocaria a identidade.
+Para repetir: `node validate_palette.js "#1F6F5C,#58A08C,#2D4F5E,#94BDB0,#3F8C9F,#9C8F7E,#E53828" --mode light --surface "#FAF6EF" --pairs all` (e `--mode dark` com as cores do escuro). Chegar ao piso de 15 em todos os pares exigiria uma paleta de matizes bem diferentes, o que trocaria a identidade.
 
 **Regra:** nenhuma cor escrita direto numa regra do CSS. Tudo vem de um token (o teste confere).
 
@@ -53,19 +57,22 @@ Para repetir: `node validate_palette.js "#1F6F5C,#58A08C,#2D4F5E,#94BDB0,#3F8C9F
 
 | Par | Claro | Escuro | Mínimo |
 |---|---|---|---|
-| `--fg` sobre `--bg` | 12,3:1 | 12,3:1 | 4,5 |
-| `--muted` sobre `--surface` | 6,8:1 | 8,4:1 | 4,5 |
-| `--muted` sobre `--soft` | 5,4:1 | 6,1:1 | 4,5 |
-| `--brand-text` sobre `--surface` | 7,6:1 | 7,7:1 | 4,5 |
-| `--danger-text` sobre `--surface` | 6,4:1 | 7,2:1 | 4,5 |
-| `--on-brand` sobre `--brand` | 14,9:1 | 4,8:1 | 4,5 |
-| `--on-brand-2` sobre `--brand` | 12,3:1 | 4,8:1 | 4,5 |
-| `--field-line` sobre `--bg` | 3,7:1 | 4,9:1 | 3 (componentes) |
-| `--field-line` sobre `--surface` | 4,3:1 | 4,8:1 | 3 |
-| `--brand` sobre `--surface` | 14,1:1 | 3,0:1 | 3 |
-| `--bar-low` sobre `--soft` | 3,2:1 | 3,3:1 | 3 |
+| `--fg` sobre `--bg` | 10,7:1 | 10,7:1 | 4,5 |
+| `--muted` sobre `--surface` | 6,7:1 | 8,5:1 | 4,5 |
+| `--muted` sobre `--soft` | 5,1:1 | 5,8:1 | 4,5 |
+| `--brand-text` sobre `--surface` | 7,5:1 | 7,7:1 | 4,5 |
+| `--danger-text` sobre `--surface` | 9,5:1 | 7,5:1 | 4,5 |
+| `--on-brand` sobre `--brand` | 13,3:1 | 4,8:1 | 4,5 |
+| `--on-brand-2` sobre `--brand` | 10,7:1 | 4,8:1 | 4,5 |
+| `--field-line` sobre `--bg` | 3,6:1 | 4,4:1 | 3 (componentes) |
+| `--field-line` sobre `--surface` | 4,2:1 | 4,8:1 | 3 |
+| `--bar` sobre `--surface` | 12,3:1 | 8,7:1 | 3 |
+| `--on-action` sobre `--action` | 4,5:1 | 4,5:1 | 4,5 |
+| `--action-text` sobre `--bg` | 5,1:1 | 6,6:1 | 4,5 |
+| `--sobra` sobre `--bg` | 3,4:1 | 3,1:1 | 3 |
+| `--bar-low` sobre `--soft` | 3,1:1 | 3,2:1 | 3 |
 
-O teste confere 14 pares de texto (mínimo 4,5:1) e 7 pares de componentes (mínimo 3:1) nos dois temas. Antes deste sistema, a borda dos campos tinha 1,8:1 e o botão verde no escuro 2,85:1: ambos abaixo do mínimo.
+O teste confere 18 pares de texto (mínimo 4,5:1) e 10 pares de componentes (mínimo 3:1) nos dois temas. Antes deste sistema, a borda dos campos tinha 1,8:1 e o botão verde no escuro 2,85:1: ambos abaixo do mínimo.
 
 ## 3. Tipografia
 

@@ -7,7 +7,7 @@ const puppeteer = require('puppeteer-core');
 const { acharNavegador } = require('./browser');
 
 const raiz = path.resolve(__dirname, '..');
-const BG = '#F7E7CE'; // --bg claro (o test:design confere que o manifesto usa o mesmo valor)
+const BG = '#EEE6D9'; // --bg claro (o test:design confere que o manifesto usa o mesmo valor)
 const SAIDAS = [['icon-192.png', 192, 0.62], ['icon-512.png', 512, 0.62], ['apple-touch-icon.png', 180, 0.7]];
 
 (async () => {

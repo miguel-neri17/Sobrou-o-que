@@ -47,7 +47,7 @@ function lum(hex) {
 function contraste(a, b) { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
 
 /* ---------- 1. tokens obrigatórios (o DESIGN.md depende deles) ---------- */
-const OBRIGATORIOS = ['brand', 'on-brand', 'brand-text', 'sobra', 'bg', 'surface', 'soft', 'line', 'field-line', 'fg', 'muted', 'danger', 'danger-text',
+const OBRIGATORIOS = ['action', 'on-action', 'action-text', 'brand', 'on-brand', 'brand-text', 'sobra', 'bg', 'surface', 'soft', 'line', 'field-line', 'fg', 'muted', 'danger', 'danger-text',
   'bar', 'bar-low', 'scrim',
   's-1', 's-2', 's-3', 's-4', 's-5', 's-6', 's-8', 's-10',
   't-xs', 't-sm', 't-md', 't-base', 't-lg', 't-xl', 't-2xl', 't-3xl', 't-4xl', 't-5xl', 'tabs-h',
@@ -65,8 +65,8 @@ ok(divergem.length === 0, 'o escuro por preferência do sistema e o escuro forç
 /* ---------- 3. contraste (WCAG 2.2) nos dois temas ---------- */
 const TEXTO = [['fg', 'bg'], ['fg', 'surface'], ['fg', 'soft'], ['muted', 'bg'], ['muted', 'surface'], ['muted', 'soft'],
   ['brand-text', 'bg'], ['brand-text', 'surface'], ['brand-text', 'soft'], ['danger-text', 'bg'], ['danger-text', 'surface'], ['danger-text', 'soft'],
-  ['on-brand', 'brand'], ['on-brand-2', 'brand']];
-const COMPONENTES = [['field-line', 'surface'], ['field-line', 'bg'], ['brand', 'surface'], ['brand', 'bg'], ['bar', 'soft'], ['bar-low', 'soft'], ['bar', 'bar-low']];
+  ['on-brand', 'brand'], ['on-brand-2', 'brand'], ['on-action', 'action'], ['action-text', 'bg'], ['action-text', 'surface'], ['action-text', 'soft']];
+const COMPONENTES = [['field-line', 'surface'], ['field-line', 'bg'], ['bar', 'surface'], ['bar', 'bg'], ['bar', 'soft'], ['bar-low', 'soft'], ['bar', 'bar-low'], ['action', 'surface'], ['sobra', 'surface'], ['sobra', 'bg']];
 for (const tema of ['claro', 'escuro']) {
   const ruins = [];
   for (const [f, b] of TEXTO) {
@@ -75,7 +75,7 @@ for (const tema of ['claro', 'escuro']) {
     const r = contraste(cf, cb);
     if (r < 4.5) ruins.push(`${f} sobre ${b} = ${r.toFixed(2)}:1`);
   }
-  ok(ruins.length === 0, `tema ${tema}: texto com pelo menos 4,5:1 (14 pares)` + (ruins.length ? '\n       abaixo: ' + ruins.join('; ') : ''));
+  ok(ruins.length === 0, `tema ${tema}: texto com pelo menos 4,5:1 (18 pares)` + (ruins.length ? '\n       abaixo: ' + ruins.join('; ') : ''));
   const ruins2 = [];
   for (const [f, b] of COMPONENTES) {
     const cf = resolve(tema, f), cb = resolve(tema, b);
