@@ -53,7 +53,7 @@
   }
 
   /* ---------- barra da renda ----------
-     Um trecho por categoria (do maior para o menor) e, se sobrou dinheiro, o trecho laranja "Sobrou".
+     Um trecho por categoria (do maior para o menor) e, se sobrou dinheiro, o trecho "Sobrou".
      o.compact: legenda enxuta (só nome e %), usada no início. o.reveal: a barra "abre" da esquerda para a direita. */
   function rendaBar(box,m,o){
     o=o||{};

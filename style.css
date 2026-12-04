@@ -1,4 +1,4 @@
-/* Layout: a página responde à pergunta do nome ("Sobrou o quê?"). Verde = estrutura e gastos; laranja = SÓ o que sobrou.
+/* Layout: a página responde à pergunta do nome ("Sobrou o quê?"). Verde profundo e bege. --sobra = SÓ o que sobrou (verde no claro, bege no escuro).
    Celular: abas embaixo. Computador: links no topo. Menu lateral só para conta, dados e sair. */
 /* Fontes hospedadas no projeto (ver fonts/LICENSE.md): o site não pede nada a servidores de fora.
    Só o recorte "latin" (português com acentos, pontuação e o sinal de menos). IBM Plex Sans é uma fonte variável: um arquivo cobre 400 a 600. */
@@ -6,23 +6,23 @@
 @font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/ibm-plex-sans-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
 :root{
-  --brand:#1F6F5C;       /* verde do projeto */
+  --brand:#102C26;       /* verde do projeto */
   --on-brand:#FFFFFF;
-  --on-brand-2:#CFE5DD;
-  --brand-text:#1A634F;   /* verde usado como texto sobre fundo claro */
-  --sobra:#F2A541;        /* laranja do projeto: usado só para "o que sobrou" */
-  /* uma cor por categoria de gasto (família do verde, para o laranja da sobra se destacar) */
+  --on-brand-2:#F7E7CE;
+  --brand-text:#1F5A48;   /* verde usado como texto sobre fundo claro */
+  --sobra:#102C26;        /* usado só para "o que sobrou"; no escuro é o bege */
+  /* uma cor por categoria de gasto (família do verde, mais clara que o verde profundo da sobra) */
   --c-alimentacao:#1F6F5C;--c-transporte:#58A08C;--c-lazer:#2D4F5E;--c-assinaturas:#94BDB0;--c-estudos:#3F8C9F;--c-outros:#9C8F7E;
   --c-sobra:var(--sobra);
   --bar:var(--brand);     /* barras de estudo que bateram a meta */
-  --bar-low:#708E85;      /* barras abaixo da meta: 3,06:1 contra a trilha, e também listradas, para não depender só da cor */
-  --bg:#F2F4F3;
-  --surface:#FFFFFF;
-  --soft:#EAEFEC;
-  --line:#D8DFDB;
-  --field-line:#818A86;   /* borda de campos e botões secundários: 3,2:1 contra o fundo (WCAG 1.4.11) */
-  --fg:#18211E;
-  --muted:#56625D;
+  --bar-low:#677F75;      /* barras abaixo da meta: pelo menos 3:1 contra a trilha, e também listradas, para não depender só da cor */
+  --bg:#F7E7CE;
+  --surface:#FFF8EC;
+  --soft:#EEDDBF;
+  --line:#E2CFAD;
+  --field-line:#7D766A;   /* borda de campos e botões secundários: 3,7:1 contra o fundo (WCAG 1.4.11) */
+  --fg:#102C26;
+  --muted:#55594F;
   --danger:#C23B3B;
   --danger-text:#A82E2E;
   --ease-out:cubic-bezier(0.23,1,0.32,1);
@@ -47,13 +47,13 @@
   --display:"Chonburi","Iowan Old Style",Georgia,serif;  /* só no valor que sobrou, títulos e nome do site */
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --c-alimentacao:#3FA88E;--c-transporte:#7BC4B0;--c-lazer:#6A9DB3;--c-assinaturas:#B6D8CD;--c-estudos:#5BB4C8;--c-outros:#B3A999;--bar:#3FA88E;--bar-low:#5B766F;
-  --bg:#0E1311;--surface:#151D1A;--soft:#1E2824;--line:#2B3732;--field-line:#68736F;--fg:#E8EEEB;--muted:#9AA7A1;
-  --brand:#277462;--on-brand-2:#DDEDE7;--brand-text:#6CCDB2;--danger-text:#FF9A9A;color-scheme:dark}}
+  --c-alimentacao:#3FA88E;--c-transporte:#7BC4B0;--c-lazer:#6A9DB3;--c-assinaturas:#4F8272;--c-estudos:#5BB4C8;--c-outros:#B3A999;--bar:#8FD5BD;--bar-low:#719A8C;
+  --bg:#102C26;--surface:#122E27;--soft:#21463B;--line:#2F574A;--field-line:#7F9A8F;--fg:#F7E7CE;--muted:#B9C9BF;
+  --brand:#387E69;--on-brand-2:#FFFFFF;--brand-text:#7FCBB2;--sobra:#F7E7CE;--danger-text:#FF9A9A;color-scheme:dark}}
 :root[data-theme="dark"]{
-  --c-alimentacao:#3FA88E;--c-transporte:#7BC4B0;--c-lazer:#6A9DB3;--c-assinaturas:#B6D8CD;--c-estudos:#5BB4C8;--c-outros:#B3A999;--bar:#3FA88E;--bar-low:#5B766F;
-  --bg:#0E1311;--surface:#151D1A;--soft:#1E2824;--line:#2B3732;--field-line:#68736F;--fg:#E8EEEB;--muted:#9AA7A1;
-  --brand:#277462;--on-brand-2:#DDEDE7;--brand-text:#6CCDB2;--danger-text:#FF9A9A;color-scheme:dark}
+  --c-alimentacao:#3FA88E;--c-transporte:#7BC4B0;--c-lazer:#6A9DB3;--c-assinaturas:#4F8272;--c-estudos:#5BB4C8;--c-outros:#B3A999;--bar:#8FD5BD;--bar-low:#719A8C;
+  --bg:#102C26;--surface:#122E27;--soft:#21463B;--line:#2F574A;--field-line:#7F9A8F;--fg:#F7E7CE;--muted:#B9C9BF;
+  --brand:#387E69;--on-brand-2:#FFFFFF;--brand-text:#7FCBB2;--sobra:#F7E7CE;--danger-text:#FF9A9A;color-scheme:dark}
 
 *{box-sizing:border-box}
 /* superfícies que o navegador desenha por conta própria: caixas de marcar, cursor de texto e barra de rolagem seguem a paleta */
@@ -109,7 +109,7 @@ body.menu-open .scrim{opacity:1;pointer-events:auto}
 .top{position:relative;background:var(--surface);color:var(--fg);padding-block:var(--toppad);border-top:6px solid var(--brand);border-bottom:1px solid var(--line)}
 .top-row{display:flex;align-items:center;justify-content:space-between;gap:var(--s-3);min-height:44px}
 .brandlink{display:flex;align-items:center;gap:10px;flex:0 0 auto;text-decoration:none;font-family:var(--display);font-size:var(--t-xl);line-height:1;color:var(--fg);border-radius:var(--r)}
-.brandlink img{display:block;width:40px;height:40px}
+.brandlink img{display:block;width:40px;height:40px;padding:3px;border-radius:var(--r);background:var(--tile)} /* fundo branco: sem ele a carteira verde some no tema escuro */
 .top-tools{display:flex;align-items:center;gap:10px}
 .menubtn{width:44px;height:44px;padding:0;border:1px solid var(--field-line);border-radius:var(--r-ctl);background:var(--surface);color:var(--fg);cursor:pointer;display:grid;place-items:center;
   transition:transform var(--dur-fast) var(--ease-out),background-color var(--dur-fast) var(--ease-out)}
@@ -303,7 +303,7 @@ body.public main{padding-bottom:0}
 .hero.is-neg .amount{color:var(--danger-text)}
 .hero-tools{margin-top:var(--s-5)}
 
-/* ---------- barra da renda: cada trecho é uma categoria; o trecho laranja é o que sobrou ---------- */
+/* ---------- barra da renda: cada trecho é uma categoria; o trecho em --sobra é o que sobrou ---------- */
 .rbar{display:flex;height:22px;border-radius:var(--r-ctl);overflow:hidden;background:var(--soft);margin-top:var(--s-5)}
 .rbar i{display:block;height:100%;flex:0 1 calc(var(--w,0)*100%);min-width:3px;background:var(--seg,var(--brand))}
 .rbar i+i{border-left:2px solid var(--bg)}

@@ -106,7 +106,7 @@ async function abrir(browser, w, h, renda) {
   ok(await page.$eval('#hero', (e) => e.classList.contains('is-neg')), 'gastos acima da renda: estado "faltou"');
   ok(/Faltou em/.test(await page.$eval('#saldoLbl', (e) => e.textContent)) && (await page.$eval('#saldo', (e) => e.textContent.replace(/\s/g, ' '))) === 'R$321,90', 'mostra "Faltou em ..." com R$ 321,90');
   ok(await page.$eval('.mark-x', (e) => e.getBoundingClientRect().width > 0) && await page.$eval('.mark-q', (e) => e.getBoundingClientRect().width === 0), 'troca o "?" pelo "!"');
-  ok(await page.$$eval('#inBar .rbar i.c-sobra', (l) => l.length) === 0, 'sem trecho laranja quando não sobrou');
+  ok(await page.$$eval('#inBar .rbar i.c-sobra', (l) => l.length) === 0, 'sem trecho "Sobrou" quando não sobrou');
   ok(await page.$eval('#inBar .rleg li.is-warn', (e) => /Lazer/.test(e.textContent)), 'lazer acima de 20% da renda fica sinalizado');
   await page.close();
 
@@ -340,7 +340,7 @@ async function abrir(browser, w, h, renda) {
 
   // ---------- tema: sistema, claro e escuro ----------
   {
-    const CLARO = 'rgb(242, 244, 243)', ESCURO = 'rgb(14, 19, 17)';
+    const CLARO = 'rgb(247, 231, 206)', ESCURO = 'rgb(16, 44, 38)';
     const ctxT = await browser.createBrowserContext();
     const pT = await ctxT.newPage();
     await pT.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
@@ -392,7 +392,7 @@ async function abrir(browser, w, h, renda) {
     for (let i = 0; i < 6; i++) await pO.click('#mMais');
     await sleep(300);
     const barras = await pO.evaluate(() => ({ baixa: getComputedStyle(document.querySelector('.col.low .t i')).backgroundColor, ok: (document.querySelector('.col:not(.low) .t i') ? getComputedStyle(document.querySelector('.col:not(.low) .t i')).backgroundColor : 'nenhuma bateu a meta') }));
-    ok(barras.baixa === 'rgb(112, 142, 133)' && barras.baixa !== barras.ok, 'sem color-mix, a barra abaixo da meta continua DIFERENTE da que bateu a meta (' + barras.baixa + ')');
+    ok(barras.baixa === 'rgb(103, 127, 117)' && barras.baixa !== barras.ok, 'sem color-mix, a barra abaixo da meta continua DIFERENTE da que bateu a meta (' + barras.baixa + ')');
     await pO.evaluate(() => { location.hash = '#financas'; }); await pO.waitForSelector('#gDesc', { visible: true, timeout: 10000 });
     await pO.focus('#gDesc');
     const anel = await pO.$eval('#gDesc', (e) => getComputedStyle(e).boxShadow);
