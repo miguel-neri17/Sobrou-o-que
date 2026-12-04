@@ -1,7 +1,7 @@
 # Sobrou o Quê?
 
 [![Testes](https://github.com/miguel-neri17/Sobrou-o-que/actions/workflows/ci.yml/badge.svg)](https://github.com/miguel-neri17/Sobrou-o-que/actions/workflows/ci.yml)
-[![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-102C26.svg)](LICENSE)
+[![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-10362B.svg)](LICENSE)
 
 **Demonstração:** https://miguel-neri17.github.io/Sobrou-o-que/ (na tela de entrada, use **Ver com dados de exemplo**)
 

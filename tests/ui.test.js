@@ -340,7 +340,7 @@ async function abrir(browser, w, h, renda) {
 
   // ---------- tema: sistema, claro e escuro ----------
   {
-    const CLARO = 'rgb(247, 231, 206)', ESCURO = 'rgb(16, 44, 38)';
+    const CLARO = 'rgb(238, 230, 217)', ESCURO = 'rgb(16, 54, 43)';
     const ctxT = await browser.createBrowserContext();
     const pT = await ctxT.newPage();
     await pT.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
@@ -404,7 +404,7 @@ async function abrir(browser, w, h, renda) {
     await pO.waitForFunction(() => location.hash === '#financas'); await pO.evaluate(() => { location.hash = '#inicio'; }); await sleep(400);
     await pO.waitForFunction(() => { const e = document.querySelector('#inTips'); return e && e.closest('.tip') && e.closest('.tip').classList.contains('is-warn'); }, { timeout: 10000 }).catch(() => {}); // se nunca aparecer, o ok() abaixo falha com a mensagem certa
     const aviso = await pO.$eval('#inTips',(e) => { const t = e.closest('.tip'); return { warn: t.classList.contains('is-warn'), borda: getComputedStyle(t).borderTopColor }; });
-    ok(aviso.warn && aviso.borda === 'rgb(194, 59, 59)', 'sem color-mix, o cartão de aviso ainda se destaca pela borda (' + aviso.borda + ')');
+    ok(aviso.warn && aviso.borda === 'rgb(126, 20, 64)', 'sem color-mix, o cartão de aviso ainda se destaca pela borda (' + aviso.borda + ')');
     await ctxO.close();
   }
 
